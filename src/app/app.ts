@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+
+import { Component } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
+  imports: [RouterLink, RouterOutlet],
+  template: `
+    <main>
+      <a [routerLink]="['/']">
+        <h2>Housing Locations</h2>
+      </a>
+
+      <section class="content">
+        <router-outlet />
+      </section>
+    </main>
+  `,
   styleUrl: './app.css',
-  templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('HCL');
+  title = 'homes';
 }
